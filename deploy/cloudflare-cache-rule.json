@@ -1,0 +1,25 @@
+{
+  "action": "set_cache_settings",
+  "action_parameters": {
+    "cache": true,
+    "edge_ttl": {
+      "mode": "respect_origin",
+      "status_code_ttl": [
+        {
+          "status_code_range": {
+            "from": 400,
+            "to": 599
+          },
+          "value": -1
+        }
+      ]
+    },
+    "browser_ttl": {
+      "mode": "respect_origin"
+    }
+  },
+  "description": "Cache public CSC website pages; respect short origin TTL",
+  "enabled": true,
+  "expression": "(http.host eq \"countrystatecity.in\" and http.request.method in {\"GET\" \"HEAD\"} and http.request.uri.query eq \"\" and not any(http.request.headers.names[*] eq \"authorization\") and http.request.uri.path in {\"/\" \"/about/\" \"/city-api/\" \"/contact/\" \"/country-api/\" \"/ecosystem/\" \"/faqs/\" \"/guides/import-country-state-city-csv-sql/\" \"/guides/react-country-state-city-dropdown/\" \"/npm-packages/\" \"/pricing/\" \"/privacy/\" \"/product/api/\" \"/product/database/\" \"/product/export-tool/\" \"/product/update-tool/\" \"/state-api/\"})",
+  "ref": "csc_public_static_html"
+}
