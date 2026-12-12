@@ -46,7 +46,7 @@ export default function DataSection() {
         <h2 className="display-2 m-0">Clean, linked records, from region down to city.</h2>
         <p className="m-0 text-[17px] leading-[1.55] text-ink-2">
           Every city knows its state and country. Every country carries ISO codes, currency, phone code, timezones and
-          translations. Updated frequently by the community.
+          translations.
         </p>
         <p className="m-0 text-[15px] leading-[1.55] text-ink-2">
           See what each level returns in the <Link href="/country-api" className={LINK}>Country API</Link>,{" "}
@@ -55,7 +55,15 @@ export default function DataSection() {
           {" "}For a working example, follow the <Link href="/guides/react-country-state-city-dropdown/" className={LINK}>React country, state and city dropdown guide</Link>.
           {" "}For local queries, <Link href="/guides/import-country-state-city-csv-sql/" className={LINK}>import CSV into SQL</Link> with checked relationships.
         </p>
-      <DataSources />
+        <div className="flex flex-col gap-2">
+          <h3 className="m-0 font-cal text-[22px] font-normal">How is the data kept up to date?</h3>
+          <p className="m-0 text-[15px] leading-[1.55] text-ink-2">
+            Maintainers review source-backed community corrections and publish approved changes through the open GitHub
+            repository and its releases. Coverage and freshness vary by record and release. Read the{" "}
+            <Link href="/faqs/" className={LINK}>data quality FAQ</Link> for more detail.
+          </p>
+        </div>
+        <DataSources />
         <div className="flex flex-wrap gap-2">
           {FORMATS.map((format) => (
             <span key={format} className="rounded-full border border-line-2 px-3 py-[7px] font-mono text-[13px] text-ink-code">
@@ -93,6 +101,18 @@ export default function DataSection() {
             </div>
           );
         })}
+        <div className="col-span-2 flex flex-col gap-3 rounded-[22px] border border-line-2 p-[clamp(18px,2vw,26px)]">
+          <h3 className="m-0 font-cal text-[22px] font-normal">Can I look up a postcode or ZIP code for free?</h3>
+          <p className="m-0 text-[15px] leading-[1.55] text-ink-2">
+            Yes. Exact lookup is included on every plan within your request quota. Supply a country code and postcode to
+            get matching records, including locality and state code where available. A code can match several localities;
+            coverage varies by country. This is informational data, not address or delivery verification.
+          </p>
+          <Link href="https://docs.countrystatecity.in/api/endpoints/get-postcode-by-code" className={LINK}>
+            Postcode and ZIP-code lookup examples →
+          </Link>
+          <p className="m-0 text-sm text-ink-3">Postcode listing and search require Starter or above.</p>
+        </div>
       </div>
     </section>
   );
