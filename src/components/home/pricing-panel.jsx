@@ -15,9 +15,14 @@ export default function PricingPanel() {
           <h2 className="m-0 font-cal text-[length:clamp(32px,3.6vw,48px)] font-normal leading-[1.04] tracking-[-.015em]">
             Free to start. Open forever.
           </h2>
+          <h3 className="m-0 text-lg font-semibold">What does the free API include?</h3>
           <p className="m-0 text-[17px] leading-[1.55] text-ink-2">
-            The database is open under ODbL-1.0. The API gives you 3,000 free requests a month; paid plans start at $5 and add
-            search, GraphQL and the change feed.
+            Community includes 100 requests a day and 3,000 a month, with no credit card required to start. Access basic
+            country data, states by country, cities by state and exact postcode lookup.
+          </p>
+          <p className="m-0 text-[15px] leading-[1.55] text-ink-2">
+            The database is open under ODbL-1.0. Paid API plans start at $5 a month. Compare plans for field availability,
+            higher limits and additional features.
           </p>
           <div className="flex flex-wrap gap-3">
             <CtaLink
