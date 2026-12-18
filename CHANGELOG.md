@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- ILoveJSON in the "More from the founder" links (announcement bar, Products menu, mobile menu and footer). With three products, the announcement bar shows their taglines only from 1500px wide.
+- ILoveJSON and SkyWork in the "More from the founder" links (announcement bar, Products menu, mobile menu and footer). The announcement bar now shows names without taglines, so all four fit.
 
 - Privacy policy page at `/privacy/`, listing what the site stores in the browser and the third-party services it contacts. It is linked from the footer, the cookie notice and the sitemap.
 
