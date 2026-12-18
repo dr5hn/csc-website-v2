@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 const PROMOS = [
   { name: "MakeMySiteLive", line: "Publish your website in under 2 minutes", href: "https://makemysitelive.com/", badge: "New", icon: "/icons/makemysitelive.svg" },
   { name: "RemoteGigs", line: "Find remote jobs and gigs", href: "https://remotegig.in/", badge: "", icon: "/icons/remotegigs.png" },
+  { name: "ILoveJSON", line: "Free online JSON tools", href: "https://www.ilovejson.com/", badge: "", icon: "/icons/ilovejson.png" },
 ];
 
 const promoHref = (href, medium) => `${href}?utm_source=countrystatecity&utm_medium=${medium}`;
@@ -82,14 +83,14 @@ function PromoChip({ promo, showLine, className, ...props }) {
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "flex h-[30px] min-w-0 items-center gap-2 rounded-full border border-line-2 bg-white pl-1 pr-3 text-ink no-underline transition-colors hover:border-blue hover:text-ink hover:no-underline",
+        "flex h-[30px] min-w-0 items-center gap-1.5 rounded-full border border-line-2 bg-white pl-1 pr-3 text-ink no-underline transition-colors hover:border-blue hover:text-ink hover:no-underline",
         className
       )}
       {...props}
     >
       <Image src={promo.icon} alt="" width={22} height={22} className="size-[22px] shrink-0 rounded-md" />
       <span className="whitespace-nowrap font-semibold">{promo.name}</span>
-      {showLine && <span className="hidden truncate text-ink-2 min-[1180px]:inline">{promo.line}</span>}
+      {showLine && <span className="hidden truncate text-ink-2 min-[1500px]:inline">{promo.line}</span>}
       {promo.badge && (
         <span className="rounded-full border border-live-line bg-live-bg px-[7px] py-px text-[11px] font-semibold text-live-ink">
           {promo.badge}
@@ -225,7 +226,7 @@ export default function Header() {
           onFocus={() => setPromoPaused(true)}
           onBlur={() => setPromoPaused(false)}
         >
-          <div className="wrap-flush relative flex h-full items-center justify-center gap-3 pr-11 text-sm">
+          <div className="wrap-flush relative flex h-full items-center justify-center gap-3 pr-11 text-sm min-[1500px]:pr-20">
             <span className="whitespace-nowrap font-mono text-[11.5px] uppercase tracking-[.06em] text-ink-3">
               <span className="hidden min-[960px]:inline">More from the founder</span>
               <span className="max-[479px]:hidden min-[960px]:hidden">Also by us</span>
