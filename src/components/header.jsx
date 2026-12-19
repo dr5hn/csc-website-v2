@@ -15,6 +15,8 @@ import { cn } from "@/lib/utils";
 const PROMOS = [
   { name: "MakeMySiteLive", line: "Publish your website in under 2 minutes", href: "https://makemysitelive.com/", badge: "New", icon: "/icons/makemysitelive.svg" },
   { name: "RemoteGigs", line: "Find remote jobs and gigs", href: "https://remotegig.in/", badge: "", icon: "/icons/remotegigs.png" },
+  { name: "ILoveJSON", line: "Free online JSON tools", href: "https://www.ilovejson.com/", badge: "", icon: "/icons/ilovejson.png" },
+  { name: "SkyWork", line: "Coworking space in Borivali, Mumbai", href: "https://www.skywork.in/", badge: "", icon: "/icons/skywork.png" },
 ];
 
 const promoHref = (href, medium) => `${href}?utm_source=countrystatecity&utm_medium=${medium}`;
@@ -75,21 +77,20 @@ const navLink = (on) =>
     on ? "text-blue hover:text-blue" : "text-ink-code hover:text-ink-code"
   );
 
-function PromoChip({ promo, showLine, className, ...props }) {
+function PromoChip({ promo, className, ...props }) {
   return (
     <a
       href={promoHref(promo.href, "announcement")}
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "flex h-[30px] min-w-0 items-center gap-2 rounded-full border border-line-2 bg-white pl-1 pr-3 text-ink no-underline transition-colors hover:border-blue hover:text-ink hover:no-underline",
+        "flex h-[30px] min-w-0 items-center gap-1.5 rounded-full border border-line-2 bg-white pl-1 pr-3 text-ink no-underline transition-colors hover:border-blue hover:text-ink hover:no-underline",
         className
       )}
       {...props}
     >
       <Image src={promo.icon} alt="" width={22} height={22} className="size-[22px] shrink-0 rounded-md" />
       <span className="whitespace-nowrap font-semibold">{promo.name}</span>
-      {showLine && <span className="hidden truncate text-ink-2 min-[1180px]:inline">{promo.line}</span>}
       {promo.badge && (
         <span className="rounded-full border border-live-line bg-live-bg px-[7px] py-px text-[11px] font-semibold text-live-ink">
           {promo.badge}
@@ -225,14 +226,14 @@ export default function Header() {
           onFocus={() => setPromoPaused(true)}
           onBlur={() => setPromoPaused(false)}
         >
-          <div className="wrap-flush relative flex h-full items-center justify-center gap-3 pr-11 text-sm">
+          <div className="wrap-flush relative flex h-full items-center justify-center gap-3 pr-11 text-sm min-[960px]:pr-20">
             <span className="whitespace-nowrap font-mono text-[11.5px] uppercase tracking-[.06em] text-ink-3">
               <span className="hidden min-[960px]:inline">More from the founder</span>
               <span className="max-[479px]:hidden min-[960px]:hidden">Also by us</span>
             </span>
             <div className="hidden min-w-0 items-center gap-2 min-[960px]:flex">
               {PROMOS.map((p) => (
-                <PromoChip key={p.name} promo={p} showLine />
+                <PromoChip key={p.name} promo={p} />
               ))}
             </div>
             <div className="flex min-w-0 items-center gap-2 min-[960px]:hidden">

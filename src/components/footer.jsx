@@ -60,6 +60,8 @@ const COLUMNS = [
     links: [
       { t: "MakeMySiteLive ↗", href: "https://makemysitelive.com/?utm_source=countrystatecity&utm_medium=footer", icon: "/icons/makemysitelive.svg" },
       { t: "RemoteGigs ↗", href: "https://remotegig.in/?utm_source=countrystatecity&utm_medium=footer", icon: "/icons/remotegigs.png" },
+      { t: "ILoveJSON ↗", href: "https://www.ilovejson.com/?utm_source=countrystatecity&utm_medium=footer", icon: "/icons/ilovejson.png" },
+      { t: "SkyWork ↗", href: "https://www.skywork.in/?utm_source=countrystatecity&utm_medium=footer", icon: "/icons/skywork.png" },
     ],
   },
 ];
