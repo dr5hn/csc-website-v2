@@ -9,7 +9,7 @@
 export const ATTRIBUTION_KEYS = ["source", "campaign", "package"];
 
 /** Task 06's approved source names. Anything else is discarded, not forwarded. */
-export const ALLOWED_SOURCES = ["npm", "github", "cli", "sdk_docs", "playground"];
+export const ALLOWED_SOURCES = ["npm", "pypi", "github", "cli", "sdk_docs", "playground"];
 
 /** Caps outbound URL growth and keeps junk out of downstream event logs. */
 export const MAX_VALUE_LENGTH = 64;
@@ -70,6 +70,13 @@ export function parseAttribution(search) {
   const params = new URLSearchParams(search || "");
   const raw = {};
   for (const key of ATTRIBUTION_KEYS) raw[key] = params.get(key);
+  // Published PyPI pages link to pricing with UTMs. Retain them when users
+  // continue to the app, without reinterpreting UTMs from other campaigns.
+  if (raw.source === null && params.get("utm_source") === "pypi") raw.source = "pypi";
+  if (raw.source === "pypi") {
+    raw.campaign ??= params.get("utm_campaign");
+    raw.package ??= params.get("utm_content");
+  }
   return sanitizeAttribution(raw);
 }
 

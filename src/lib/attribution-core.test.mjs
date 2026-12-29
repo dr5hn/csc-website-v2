@@ -71,6 +71,16 @@ describe("parseAttribution", () => {
       FULL
     );
   });
+
+  it("carries published PyPI pricing referrals into app sign-in links", () => {
+    const inbound = parseAttribution("?utm_source=pypi&utm_medium=package&utm_campaign=python_packages&utm_content=countries");
+    const outbound = new URL(withAttribution(PLAN, inbound));
+    assert.equal(outbound.searchParams.get("source"), "pypi");
+    assert.equal(outbound.searchParams.get("campaign"), "python_packages");
+    assert.equal(outbound.searchParams.get("package"), "countries");
+    assert.equal(outbound.searchParams.get("plan"), "starter");
+    assert.deepEqual(parseAttribution("?utm_source=pypi&utm_content=reader%40example.com"), { source: "pypi" });
+  });
 });
 
 describe("sanitizeAttribution", () => {
